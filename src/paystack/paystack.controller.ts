@@ -1,4 +1,4 @@
-import { Controller, Post, Get, Body, Query } from '@nestjs/common';
+import { Controller, Post, Get, Body, Query, UseGuards } from '@nestjs/common';
 import { PaystackService } from './paystack.service';
 import { MomoCollectionDto } from './dto/momo-collection.dto';
 import { MomoPayoutDto } from './dto/momo-payout.dto';
@@ -7,8 +7,10 @@ import { VerifyTransactionDto } from './dto/verify-transaction.dto';
 import { CheckBalanceDto } from './dto/check-balance.dto';
 import { VerifyAccountDto } from './dto/verify-account.dto';
 import { FinalizeTransferDto } from './dto/finalize-transfer.dto';
+import { ApiKeyGuard } from './guards/api.guard';
 
 @Controller('paystack')
+@UseGuards(ApiKeyGuard)
 export class PaystackController {
   constructor(private readonly paystackService: PaystackService) {}
 
